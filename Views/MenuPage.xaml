@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Experiencias_Significativas_App.MAUI.Views.MenuPage">
+
+    <Grid RowDefinitions="Auto, Auto, *, Auto" Padding="0">
+
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#4343CD" Offset="0.0" />
+                <GradientStop Color="#383855" Offset="1.0" />
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <!-- ENCABEZADO CON TITULO Y BOTON CERRAR -->
+        <Grid Grid.Row="0" 
+              Padding="20,20,20,30"
+              ColumnDefinitions="*,Auto">
+
+            <!-- TITULO CON ICONO -->
+            <HorizontalStackLayout Grid.Column="0"
+                                   Spacing="12"
+                                   VerticalOptions="Center"
+                                   Margin="-20,0,0,0">
+                <Image Source="cohete.png"
+                       WidthRequest="120"
+                       HeightRequest="120"
+                       VerticalOptions="Center"/>
+                <VerticalStackLayout Spacing="2"
+                                     Margin="-25,15,0,0">
+                    <Label Text="Gestión de"
+                           TextColor="White"
+                           FontSize="20"
+                           FontAttributes="Bold"/>
+                    <Label Text="Experiencias"
+                           TextColor="White"
+                           FontSize="20"
+                           FontAttributes="Bold"/>
+                    <Label Text="Significativas"
+                           TextColor="White"
+                           FontSize="20"
+                           FontAttributes="Bold"/>
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+
+            <!-- BOTON CERRAR -->
+            <Border Grid.Column="1"
+                    BackgroundColor="Transparent"
+                    StrokeThickness="0"
+                    WidthRequest="40"
+                    HeightRequest="40"
+                    VerticalOptions="Start">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20"/>
+                </Border.StrokeShape>
+                <Image Source="icon.png"
+                    WidthRequest="40"
+                    HeightRequest="40"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"/>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer x:Name="CloseMenuTapRecognizer"/>
+                </Border.GestureRecognizers>
+            </Border>
+        </Grid>
+
+        <!-- PERFIL USUARIO -->
+        <Border Grid.Row="1"
+                Padding="20,0,20,30"
+                BackgroundColor="Transparent"
+                StrokeThickness="0">
+            <HorizontalStackLayout Spacing="15">
+                <!-- AVATAR CON BORDE -->
+                <Border BackgroundColor="#6B6BD9"
+                        StrokeThickness="3"
+                        Stroke="#8A8AE3"
+                        WidthRequest="55"
+                        HeightRequest="55">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="27.5"/>
+                    </Border.StrokeShape>
+                    <Label Text="JP"
+                           TextColor="White"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                </Border>
+
+                <VerticalStackLayout VerticalOptions="Center" Spacing="3">
+                    <Label x:Name="LblUserName"
+                            Text="Cargando..."
+                            TextColor="White" 
+                            FontSize="17" 
+                            FontAttributes="Bold"/>
+
+                    <Label Text="Admin" 
+                           TextColor="White" 
+                           FontSize="14" 
+                           Opacity="0.8"/>
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+        </Border>
+
+        <!-- MENU PRINCIPAL -->
+        <VerticalStackLayout Grid.Row="2"
+                             Spacing="0"
+                             Padding="20,10,20,0"
+                             VerticalOptions="Start">
+
+            <!-- ITEM INICIO -->
+            <Border BackgroundColor="Transparent"
+                    Padding="0"
+                    Margin="0,0,0,15"
+                    StrokeThickness="0">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnHomeTapped"/>
+                </Border.GestureRecognizers>
+                <HorizontalStackLayout Spacing="15" Padding="0,12">
+                    <Border BackgroundColor="White"
+                            WidthRequest="45"
+                            HeightRequest="45"
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="22.5"/>
+                        </Border.StrokeShape>
+                        <Image Source="home.png"
+                               WidthRequest="25"
+                               HeightRequest="25"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Inicio" 
+                           TextColor="White" 
+                           FontSize="16" 
+                           VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+            </Border>
+
+            <!-- ITEM AYUDA -->
+            <Border BackgroundColor="Transparent"
+                    Padding="0"
+                    Margin="0,0,0,15"
+                    StrokeThickness="0">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnAyudaTapped"/>
+                </Border.GestureRecognizers>
+                <HorizontalStackLayout Spacing="15" Padding="0,12">
+                    <Border BackgroundColor="White"
+                            WidthRequest="45"
+                            HeightRequest="45"
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="22.5"/>
+                        </Border.StrokeShape>
+                        <Image Source="help.png"
+                               WidthRequest="25"
+                               HeightRequest="25"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Ayuda" 
+                           TextColor="White" 
+                           FontSize="16" 
+                           VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+            </Border>
+
+            <!-- ITEM ACTUALIZAR CONTRASEÑA -->
+            <Border BackgroundColor="Transparent"
+                    Padding="0"
+                    Margin="0,0,0,15"
+                    StrokeThickness="0">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnUpdatePasswordTapped"/>
+                </Border.GestureRecognizers>
+                <HorizontalStackLayout Spacing="15" Padding="0,12">
+                    <Border BackgroundColor="White"
+                            WidthRequest="45"
+                            HeightRequest="45"
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="22.5"/>
+                        </Border.StrokeShape>
+                        <Image Source="updatepassword.png"
+                               WidthRequest="25"
+                               HeightRequest="25"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Actualizar Contraseña" 
+                           TextColor="White" 
+                           FontSize="16" 
+                           VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+            </Border>
+
+            <!-- ITEM SEGUIMIENTO -->
+            <Border BackgroundColor="Transparent"
+                    Padding="0"
+                    Margin="0,0,0,15"
+                    StrokeThickness="0">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnDashboardPageTapped"/>
+                </Border.GestureRecognizers>
+                <HorizontalStackLayout Spacing="15" Padding="0,12">
+                    <Border BackgroundColor="White"
+                            WidthRequest="45"
+                            HeightRequest="45"
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="22.5"/>
+                        </Border.StrokeShape>
+                        <Image Source="follow.png"
+                               WidthRequest="25"
+                               HeightRequest="25"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Seguimiento" 
+                           TextColor="White" 
+                           FontSize="16" 
+                           VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+
+        <!-- BOTON CERRAR SESION -->
+        <Border Grid.Row="3" 
+                Margin="20,0,20,30"
+                BackgroundColor="#5A5A8A"
+                StrokeThickness="0"
+                Padding="15,12">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="25"/>
+            </Border.StrokeShape>
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnLogoutClicked"/>
+            </Border.GestureRecognizers>
+
+            <HorizontalStackLayout Spacing="12">
+                <Border BackgroundColor="#7DD3E8"
+                        WidthRequest="45"
+                        HeightRequest="45"
+                        StrokeThickness="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="22.5"/>
+                    </Border.StrokeShape>
+                    <Image Source="cohetee.png"
+                           WidthRequest="25"
+                           HeightRequest="25"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                </Border>
+
+                <Label Text="Cerrar Sesión"
+                       TextColor="White"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+        </Border>
+
+        <!-- DECORACION ESTRELLAS -->
+        <Image Grid.Row="3"
+               Source="stars.png"
+               WidthRequest="30"
+               HeightRequest="30"
+               Margin="0,0,20,15"
+               VerticalOptions="End"
+               HorizontalOptions="End"/>
+
+    </Grid>
+</ContentView>

@@ -1,0 +1,38 @@
+<Shell
+    x:Class="Experiencias_Significativas_App.MAUI.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Experiencias_Significativas_App.MAUI"
+    xmlns:views="clr-namespace:Experiencias_Significativas_App.MAUI.Views"
+    Title="Experiencias_Significativas_App.MAUI">
+
+    <FlyoutItem Route="MainRoute" Shell.FlyoutItemIsVisible="False">
+        <ShellContent
+            Route="DashboardPage2"
+            ContentTemplate="{DataTemplate views:DashboardPage}"
+            Shell.NavBarIsVisible="False"
+            Shell.FlyoutBehavior="Flyout" />
+    </FlyoutItem>
+
+    <ShellContent
+        ContentTemplate="{DataTemplate views:LoginPage}"
+        Route="LoginPage"
+        Shell.FlyoutItemIsVisible="False"
+        Shell.NavBarIsVisible="False"
+        Shell.FlyoutBehavior="Disabled" />
+
+    <ShellContent
+        ContentTemplate="{DataTemplate views:HomePage}"
+        Route="HomePage"
+        Shell.FlyoutItemIsVisible="False"
+        Shell.NavBarIsVisible="False"
+        Shell.FlyoutBehavior="Disabled" />
+
+    <FlyoutItem Title="Menu" FlyoutDisplayOptions="AsMultipleItems">
+        <ShellContent Title="Menu"
+                  ContentTemplate="{DataTemplate views:MenuPage}" 
+                  Route="menu" />
+    </FlyoutItem>
+
+
+</Shell>

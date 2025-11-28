@@ -1,0 +1,22 @@
+# Build Folders
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.iml
+.idea/
+
+# MAUI
+*.db
+*.db3
+*.sqlite
+*.apk
+*.aab
+*.keystore
+
+# Backup files
+*.cache
+*.log

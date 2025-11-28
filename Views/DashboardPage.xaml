@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:Experiencias_Significativas_App.MAUI.Views"
+             x:Class="Experiencias_Significativas_App.MAUI.Views.DashboardPage"
+             Title="DashboardPage"
+             BackgroundColor="#E9ECEF">
+
+    <Grid>
+        <!-- CONTENIDO PRINCIPAL DEL DASHBOARD -->
+        <ScrollView x:Name="DashboardScroll">
+            <VerticalStackLayout Spacing="15" Padding="20">
+
+                <!-- HEADER -->
+                <Border StrokeShape="RoundRectangle 0,0,20,20"
+                        Background="Transparent">
+
+                    <Grid Padding="20,15"
+                          ColumnDefinitions="Auto,*,Auto">
+
+                        <Grid.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#4343CD" Offset="0" />
+                                <GradientStop Color="#383855" Offset="1" />
+                            </LinearGradientBrush>
+                        </Grid.Background>
+                        <!-- PERFIL -->
+                        <HorizontalStackLayout Grid.Column="1"
+                                               Spacing="10"
+                                               VerticalOptions="Center"
+                                               HorizontalOptions="Center">
+
+                            <!-- BOTON MENU -->
+                            <ImageButton
+                                    Grid.Column="0"
+                                    Source="hamburger.png"
+                                    WidthRequest="30"
+                                    HeightRequest="30"
+                                    BackgroundColor="Transparent"
+                                    VerticalOptions="Center"
+                                    Clicked="MenuButton_Clicked"/>
+
+                            <Image Source="person.png"
+                                   WidthRequest="40"
+                                   HeightRequest="40"
+                                   HorizontalOptions="Center"
+                                   Margin="100,0,0,0"/>
+
+                            <VerticalStackLayout Spacing="0"
+                                                 VerticalOptions="Center">
+                                <Label Text="Juan Perez"
+                                       FontAttributes="Bold"
+                                       FontSize="16"
+                                       TextColor="White"/>
+                                <Label Text="Administrador"
+                                       FontSize="12"
+                                       TextColor="White"/>
+                            </VerticalStackLayout>
+
+                        </HorizontalStackLayout>
+
+                    </Grid>
+
+                </Border>
+
+                <!-- GRID DE TARJETAS -->
+                <Grid ColumnDefinitions="*,*"
+                      RowDefinitions="Auto,Auto,Auto"
+                      ColumnSpacing="15"
+                      RowSpacing="15">
+
+                    <!-- TARJETA 1 -->
+                    <Border Grid.Row="0" Grid.Column="0"
+                            BackgroundColor="White"
+                            Padding="20"
+                            StrokeShape="RoundRectangle 10">
+                        <Border.Shadow>
+                            <Shadow Brush="Gray" Opacity="0.2" Radius="5" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="10"
+                                             HorizontalOptions="CenterAndExpand">
+
+                            <Image Source="overlay.png"
+                                   WidthRequest="45"
+                                   HeightRequest="45"/>
+
+                            <Label Text="Participacion de eventos SEM"
+                                   FontSize="14"
+                                   TextColor="#333"
+                                   HorizontalTextAlignment="Center"/>
+
+                            <Label Text="25%"
+                                   FontSize="36"
+                                   FontAttributes="Bold"
+                                   TextColor="#333"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- TARJETA 2 -->
+                    <Border Grid.Row="0" Grid.Column="1"
+                            BackgroundColor="White"
+                            Padding="20"
+                            StrokeShape="RoundRectangle 10">
+                        <Border.Shadow>
+                            <Shadow Brush="Gray" Opacity="0.2" Radius="5" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="10"
+                                             HorizontalOptions="CenterAndExpand">
+
+                            <Image Source="overlay2.png"
+                                   WidthRequest="45"
+                                   HeightRequest="45"/>
+
+                            <Label Text="Instituciones educativas que registraron experiencias"
+                                   FontSize="14"
+                                   TextColor="#333"
+                                   HorizontalTextAlignment="Center"/>
+
+                            <Label Text="2"
+                                   FontSize="36"
+                                   FontAttributes="Bold"
+                                   TextColor="#333"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- SUBTITULOS -->
+                    <Border Grid.Row="1" Grid.Column="0"
+                            BackgroundColor="#C5BDEA"
+                            Padding="15"
+                            StrokeShape="RoundRectangle 10">
+                        <Label Text="Experiencias con plan de mejoramiento"
+                               FontSize="16"
+                               TextColor="#4343CD"
+                               FontAttributes="Bold"/>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="1"
+                            BackgroundColor="#C5BDEA"
+                            Padding="15"
+                            StrokeShape="RoundRectangle 10">
+                        <Label Text="Experiencias con plan de mejoramiento"
+                               FontSize="16"
+                               TextColor="#4343CD"
+                               FontAttributes="Bold"/>
+                    </Border>
+
+                    <Border Grid.Row="2" Grid.Column="0"
+                            BackgroundColor="#C5BDEA"
+                            Padding="15"
+                            StrokeShape="RoundRectangle 10">
+                        <Label Text="Experiencias con plan de mejoramiento"
+                               FontSize="16"
+                               TextColor="#4343CD"
+                               FontAttributes="Bold"/>
+                    </Border>
+
+                    <Border Grid.Row="2" Grid.Column="1"
+                            BackgroundColor="#C5BDEA"
+                            Padding="15"
+                            StrokeShape="RoundRectangle 10">
+                        <Label Text="Experiencias con plan de mejoramiento"
+                               FontSize="16"
+                               TextColor="#4343CD"
+                               FontAttributes="Bold"/>
+                    </Border>
+
+                </Grid>
+
+                <!-- CARD GRAFICO 1 -->
+                <Border BackgroundColor="White"
+                        Padding="20"
+                        StrokeShape="RoundRectangle 10"
+                        Margin="0,15,0,0">
+                    <Border.Shadow>
+                        <Shadow Brush="Gray" Opacity="0.2" Radius="5" />
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="20">
+
+                        <Grid HeightRequest="250"
+                              WidthRequest="250"
+                              HorizontalOptions="Center"/>
+
+                        <VerticalStackLayout Spacing="10">
+
+                            <HorizontalStackLayout Spacing="10">
+                                <BoxView Color="#FF004E"
+                                         WidthRequest="15"
+                                         HeightRequest="15"
+                                         CornerRadius="7"/>
+                                <Label Text="Naciente"
+                                       TextColor="#333"
+                                       FontSize="16"/>
+                            </HorizontalStackLayout>
+
+                            <HorizontalStackLayout Spacing="10">
+                                <BoxView Color="#00BFFF"
+                                         WidthRequest="15"
+                                         HeightRequest="15"
+                                         CornerRadius="7"/>
+                                <Label Text="Creciente"
+                                       TextColor="#333"
+                                       FontSize="16"/>
+                            </HorizontalStackLayout>
+
+                            <HorizontalStackLayout Spacing="10">
+                                <BoxView Color="#E0E0E0"
+                                         WidthRequest="15"
+                                         HeightRequest="15"
+                                         CornerRadius="7"/>
+                                <Label Text="Inspiradora"
+                                       TextColor="#333"
+                                       FontSize="16"/>
+                            </HorizontalStackLayout>
+
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- CARD GRAFICO 2 -->
+                <Border BackgroundColor="White"
+                        Padding="20"
+                        StrokeShape="RoundRectangle 10"
+                        Margin="0,15,0,20">
+                    <Border.Shadow>
+                        <Shadow Brush="Gray" Opacity="0.2" Radius="5" />
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="20">
+
+                        <Label Text="Estadisticas de Inscripcion"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#333"/>
+
+                        <Grid HeightRequest="250"
+                              HorizontalOptions="FillAndExpand"/>
+
+                        <VerticalStackLayout Spacing="10">
+
+                            <HorizontalStackLayout Spacing="10">
+                                <BoxView Color="#FF00C8"
+                                         WidthRequest="40"
+                                         HeightRequest="4"/>
+                                <Label Text="Crecimiento en la inscripcion de experiencias nuevas en el proceso"
+                                       FontSize="14"
+                                       TextColor="#333"/>
+                            </HorizontalStackLayout>
+
+                            <HorizontalStackLayout Spacing="10">
+                                <BoxView Color="#4343CD"
+                                         WidthRequest="40"
+                                         HeightRequest="4"/>
+                                <Label Text="Crecimiento en la inscripcion de experiencias. Actualizacion que continuan en el proceso"
+                                       FontSize="14"
+                                       TextColor="#333"/>
+                            </HorizontalStackLayout>
+
+                            <HorizontalStackLayout Spacing="10">
+                                <BoxView Color="#00BFFF"
+                                         WidthRequest="40"
+                                         HeightRequest="4"/>
+                                <Label Text="Numero de experiencias registradas en la vigencia"
+                                       FontSize="14"
+                                       TextColor="#333"/>
+                            </HorizontalStackLayout>
+
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- MENU LATERAL (SE SUPERPONE) -->
+        <views:MenuPage 
+            x:Name="MenuContainer"
+            WidthRequest="300"
+            HorizontalOptions="Start"
+            VerticalOptions="Fill"/>
+
+        <!-- MODAL CAMBIAR CONTRASEÑA (SE SUPERPONE) -->
+        <views:ChangePasswordModal 
+            x:Name="ChangePasswordModalContainer"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill"
+            ZIndex="1000"/>
+
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:Experiencias_Significativas_App.MAUI.Views"
+             xmlns:viewmodels="clr-namespace:Experiencias_Significativas_App.MAUI.ViewModels"
+             xmlns:models="clr-namespace:Experiencias_Significativas_App.MAUI.Models"
+             x:Class="Experiencias_Significativas_App.MAUI.Views.HomePage"
+             x:DataType="viewmodels:HomePageViewModel"
+             Title="Inicio"
+             BackgroundColor="#F5F5F5">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- HEADER CON PERFIL Y MENU -->
+        <Border Grid.Row="0"
+                BackgroundColor="#4343CD"
+                Padding="20,15"
+                StrokeThickness="0">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0,0,20,20"/>
+            </Border.StrokeShape>
+
+            <Grid ColumnDefinitions="Auto,*,Auto">
+
+                <!-- PERFIL USUARIO -->
+                <HorizontalStackLayout Grid.Column="0"
+                                       Spacing="12"
+                                       VerticalOptions="Center">
+
+                    <!-- BOTON MENU HAMBURGUESA -->
+                    <ImageButton Grid.Column="2"
+                        Source="hamburger.png"
+                        WidthRequest="20"
+                        HeightRequest="20"
+                        BackgroundColor="Transparent"
+                        VerticalOptions="Center"
+                        Clicked="MenuButton_Clicked"/>
+                    
+                    <Border BackgroundColor="White"
+                            WidthRequest="45"
+                            HeightRequest="45"
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="22.5"/>
+                        </Border.StrokeShape>
+                        
+                        <Image Source="person.png"
+                               WidthRequest="25"
+                               HeightRequest="25"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               Margin="0,-20,0,0"/>
+                    </Border>
+
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Juan perez"
+                               TextColor="White"
+                               FontSize="15"
+                               FontAttributes="Bold"/>
+                        <Label Text="Administrador"
+                               TextColor="White"
+                               FontSize="12"
+                               Opacity="0.9"/>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+            </Grid>
+        </Border>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <ScrollView Grid.Row="1" Padding="20,15">
+            <VerticalStackLayout Spacing="20">
+
+                <!-- FILTROS / CATEGORIAS -->
+                <Border BackgroundColor="White"
+                        Padding="15"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 15">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Opacity="0.08" Radius="10" Offset="0,2"/>
+                    </Border.Shadow>
+
+                    <Grid RowDefinitions="Auto,Auto"
+                          RowSpacing="12">
+
+                        <!-- FILA 1 -->
+                        <HorizontalStackLayout Grid.Row="0" 
+                                              Spacing="10"
+                                              HorizontalOptions="Center">
+                            <Border BackgroundColor="#E8E8FF"
+                                    Padding="15,8"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 20">
+                                <Label Text="Educación Ambiental"
+                                       TextColor="#4343CD"
+                                       FontSize="12"
+                                       FontAttributes="Bold"/>
+                            </Border>
+
+                            <Border BackgroundColor="#E8E8FF"
+                                    Padding="15,8"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 20">
+                                <Label Text="Ciencia y Tecnología"
+                                       TextColor="#4343CD"
+                                       FontSize="12"
+                                       FontAttributes="Bold"/>
+                            </Border>
+
+                            <Border BackgroundColor="#E8E8FF"
+                                    Padding="15,8"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 20">
+                                <Label Text="Interculturalidad y Plurilingüismo"
+                                       TextColor="#4343CD"
+                                       FontSize="12"
+                                       FontAttributes="Bold"/>
+                            </Border>
+                        </HorizontalStackLayout>
+
+                        <!-- FILA 2 -->
+                        <HorizontalStackLayout Grid.Row="1" 
+                                              Spacing="10"
+                                              HorizontalOptions="Center">
+                            <Border BackgroundColor="#E8E8FF"
+                                    Padding="15,8"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 20">
+                                <Label Text="Arte, Cultura y Patrimonio"
+                                       TextColor="#4343CD"
+                                       FontSize="12"
+                                       FontAttributes="Bold"/>
+                            </Border>
+
+                            <Border BackgroundColor="#E8E8FF"
+                                    Padding="15,8"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 20">
+                                <Label Text="Habilidades Comunicativas"
+                                       TextColor="#4343CD"
+                                       FontSize="12"
+                                       FontAttributes="Bold"/>
+                            </Border>
+
+                            <Border BackgroundColor="#E8E8FF"
+                                    Padding="15,8"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 20">
+                                <Label Text="Académica Curricular"
+                                       TextColor="#4343CD"
+                                       FontSize="12"
+                                       FontAttributes="Bold"/>
+                            </Border>
+                        </HorizontalStackLayout>
+
+                    </Grid>
+                </Border>
+
+                <!-- TARJETAS DESTACADAS DINÁMICAS -->
+                <CollectionView ItemsSource="{Binding Experiences}"
+                               SelectionMode="None"
+                               HeightRequest="500">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="15"/>
+                    </CollectionView.ItemsLayout>
+                    
+                    <CollectionView.EmptyView>
+                        <Label Text="No hay experiencias disponibles"
+                               TextColor="#999"
+                               FontSize="16"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               Margin="0,50,0,0"/>
+                    </CollectionView.EmptyView>
+                        
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:ExperienceListResponse">
+                                <Border BackgroundColor="#FFA726"
+                                        Padding="20"
+                                        StrokeThickness="0"
+                                        HeightRequest="180"
+                                        StrokeShape="RoundRectangle 20">
+                                    <Border.Shadow>
+                                        <Shadow Brush="Black" Opacity="0.15" Radius="10" Offset="0,3"/>
+                                    </Border.Shadow>
+
+                                    <Grid ColumnDefinitions="Auto,*,Auto">
+
+                                        <!-- ICONO IZQUIERDO -->
+                                        <Image Grid.Column="0"
+                                               Source="books_icon.png"
+                                               WidthRequest="80"
+                                               HeightRequest="80"
+                                               VerticalOptions="Center"/>
+
+                                        <!-- TEXTO CENTRAL -->
+                                        <VerticalStackLayout Grid.Column="1"
+                                                            Spacing="8"
+                                                            VerticalOptions="Center"
+                                                            Margin="15,0">
+                                            <Label Text="{Binding NameExperiences}"
+                                                   FontSize="22"
+                                                   FontAttributes="Bold"
+                                                   TextColor="White"/>
+                                            <Label Text="{Binding ThematicLocation}"
+                                                   FontSize="18"
+                                                   FontAttributes="Bold"
+                                                   TextColor="White"/>
+                                        </VerticalStackLayout>
+
+                                        <!-- ICONO DERECHO -->
+                                        <Image Grid.Column="2"
+                                               Source="eye_icon.png"
+                                               WidthRequest="40"
+                                               HeightRequest="40"
+                                               VerticalOptions="End"
+                                               HorizontalOptions="End">
+                                            <Image.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="OnEyeIconTapped" CommandParameter="{Binding Id}"/>
+                                            </Image.GestureRecognizers>
+                                        </Image>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                <!-- BARRA DE BÚSQUEDA -->
+                <HorizontalStackLayout Spacing="10"
+                                      HorizontalOptions="End">
+                    <Border BackgroundColor="White"
+                            WidthRequest="45"
+                            HeightRequest="45"
+                            StrokeThickness="1"
+                            Stroke="#E0E0E0"
+                            StrokeShape="RoundRectangle 22.5">
+                        <Image Source="search_icon.png"
+                               WidthRequest="20"
+                               HeightRequest="20"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+
+                    <Border BackgroundColor="White"
+                            WidthRequest="45"
+                            HeightRequest="45"
+                            StrokeThickness="1"
+                            Stroke="#E0E0E0"
+                            StrokeShape="RoundRectangle 22.5">
+                        <Image Source="filter_icon.png"
+                               WidthRequest="20"
+                               HeightRequest="20"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+                </HorizontalStackLayout>
+
+                <!-- INDICADOR DE CARGA -->
+                <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                  IsVisible="{Binding IsLoading}"
+                                  Color="#4343CD"
+                                  VerticalOptions="Center"
+                                  HorizontalOptions="Center"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- MENU LATERAL (SE SUPERPONE) -->
+        <views:MenuPage 
+            x:Name="MenuContainer"
+            Grid.RowSpan="2"
+            WidthRequest="300"
+            HorizontalOptions="Start"
+            VerticalOptions="Fill"/>
+
+        <!-- MODAL CAMBIAR CONTRASEÑA (SE SUPERPONE) -->
+        <views:ChangePasswordModal 
+            x:Name="ChangePasswordModalContainer"
+            Grid.RowSpan="2"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill"
+            ZIndex="1000"/>
+
+        <!-- MODAL DETALLE DE EXPERIENCIA -->
+        <views:ExperienceDetailModal 
+            x:Name="ExperienceDetailModalContainer"
+            Grid.RowSpan="2"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill"
+            IsVisible="False"
+            ZIndex="1001"/>
+
+    </Grid>
+
+</ContentPage>
